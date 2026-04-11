@@ -1,0 +1,177 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://pdfx.format/schema/page-descriptor.schema.json",
+  "title": "PDFX Page Descriptor",
+  "description": "Schema for .pdfxp per-page descriptor files within a PDFX container",
+  "type": "object",
+  "required": ["page_id", "width_pt", "height_pt", "media_box", "layers"],
+  "additionalProperties": false,
+  "properties": {
+    "page_id": {
+      "type": "string",
+      "description": "Unique identifier for this page, matching the id in the manifest spine"
+    },
+    "width_pt": {
+      "type": "number",
+      "description": "Page width in PDF user space points (1 pt = 1/72 inch)",
+      "exclusiveMinimum": 0
+    },
+    "height_pt": {
+      "type": "number",
+      "description": "Page height in PDF user space points (1 pt = 1/72 inch)",
+      "exclusiveMinimum": 0
+    },
+    "media_box": {
+      "type": "array",
+      "description": "PDF MediaBox defining the full page extent [x1, y1, x2, y2] in points",
+      "items": { "type": "number" },
+      "minItems": 4,
+      "maxItems": 4
+    },
+    "bleed_box": {
+      "type": "array",
+      "description": "PDF BleedBox for print production [x1, y1, x2, y2] in points",
+      "items": { "type": "number" },
+      "minItems": 4,
+      "maxItems": 4
+    },
+    "trim_box": {
+      "type": "array",
+      "description": "PDF TrimBox indicating the intended finished size [x1, y1, x2, y2] in points",
+      "items": { "type": "number" },
+      "minItems": 4,
+      "maxItems": 4
+    },
+    "rotation": {
+      "type": "integer",
+      "description": "Page rotation in degrees clockwise",
+      "enum": [0, 90, 180, 270],
+      "default": 0
+    },
+    "layers": {
+      "type": "array",
+      "description": "Ordered stack of content layers composited to form the page view",
+      "items": {
+        "$ref": "#/definitions/layer"
+      }
+    },
+    "semantic_tags": {
+      "$ref": "#/definitions/semanticTags",
+      "description": "Semantic tagging and structure tree configuration for this page"
+    },
+    "reflow_enabled": {
+      "type": "boolean",
+      "description": "Per-page override for reflow mode; takes precedence over the manifest-level setting",
+      "default": true
+    }
+  },
+  "definitions": {
+    "layer": {
+      "description": "A content layer within the page compositor stack",
+      "oneOf": [
+        { "$ref": "#/definitions/vectorPdfLayer" },
+        { "$ref": "#/definitions/htmlOverlayLayer" },
+        { "$ref": "#/definitions/mediaAnchorLayer" }
+      ]
+    },
+    "vectorPdfLayer": {
+      "type": "object",
+      "description": "A vector PDF content stream layer rendered at the base of the compositor",
+      "required": ["type", "src", "z"],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "vector_pdf",
+          "description": "Layer type discriminator"
+        },
+        "src": {
+          "type": "string",
+          "description": "Relative path to the PDF content stream file within the container"
+        },
+        "z": {
+          "type": "integer",
+          "description": "Z-index for compositor ordering; lower values render beneath higher values"
+        }
+      }
+    },
+    "htmlOverlayLayer": {
+      "type": "object",
+      "description": "An HTML document rendered as a transparent overlay above vector content",
+      "required": ["type", "src", "z"],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "html_overlay",
+          "description": "Layer type discriminator"
+        },
+        "src": {
+          "type": "string",
+          "description": "Relative path to the HTML overlay file within the container"
+        },
+        "z": {
+          "type": "integer",
+          "description": "Z-index for compositor ordering"
+        }
+      }
+    },
+    "mediaAnchorLayer": {
+      "type": "object",
+      "description": "A media playback anchor that positions a video or audio player over a page region",
+      "required": ["type", "media_id", "rect", "z"],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "media_anchor",
+          "description": "Layer type discriminator"
+        },
+        "media_id": {
+          "type": "string",
+          "description": "Reference to a media entry id in the manifest media_manifest array"
+        },
+        "rect": {
+          "type": "array",
+          "description": "Bounding rectangle for the media player in page points [x1, y1, x2, y2]",
+          "items": { "type": "number" },
+          "minItems": 4,
+          "maxItems": 4
+        },
+        "z": {
+          "type": "integer",
+          "description": "Z-index for compositor ordering"
+        },
+        "poster": {
+          "type": "string",
+          "description": "Relative path to a poster image shown before the media is played"
+        },
+        "autoplay": {
+          "type": "boolean",
+          "description": "Whether the media should begin playing automatically when the page is rendered"
+        },
+        "loop": {
+          "type": "boolean",
+          "description": "Whether the media should loop continuously after playback ends"
+        }
+      }
+    },
+    "semanticTags": {
+      "type": "object",
+      "description": "Semantic accessibility tagging configuration for this page",
+      "additionalProperties": false,
+      "properties": {
+        "format": {
+          "type": "string",
+          "description": "Tagging format or standard used for this page",
+          "examples": ["pdfx-ua", "pdf-ua", "wcag"]
+        },
+        "structure_tree": {
+          "type": "string",
+          "description": "Location of the semantic structure tree for this page",
+          "enum": ["inline", "external", "none"]
+        }
+      }
+    }
+  }
+}

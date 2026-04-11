@@ -1,0 +1,100 @@
+name: PDFXReader
+options:
+  minimumXcodeVersion: "15.0"
+  bundleIdPrefix: com.pdfxreader
+  deploymentTarget:
+    macOS: "12.0"
+
+configs:
+  Debug: debug
+  Release: release
+
+settings:
+  base:
+    HOMEBREW_PREFIX: /opt/homebrew
+    SWIFT_VERSION: "5.9"
+    SWIFT_OBJC_BRIDGING_HEADER: PDFXCore/PDFXBridge.h
+    CLANG_CXX_LANGUAGE_STANDARD: c++17
+    CLANG_CXX_LIBRARY: libc++
+    MACOSX_DEPLOYMENT_TARGET: "12.0"
+    ENABLE_HARDENED_RUNTIME: YES
+    INFOPLIST_FILE: Info.plist
+    HEADER_SEARCH_PATHS:
+      - $(PROJECT_DIR)/vendor
+      - $(HOMEBREW_PREFIX)/include
+    OTHER_LDFLAGS:
+      - -lmupdf
+      - -lmupdf-third
+      - -lz
+      - -lc++
+    LIBRARY_SEARCH_PATHS:
+      - $(HOMEBREW_PREFIX)/lib
+  configs:
+    Debug:
+      GCC_OPTIMIZATION_LEVEL: "0"
+      GCC_PREPROCESSOR_DEFINITIONS:
+        - DEBUG=1
+        - $(inherited)
+    Release:
+      GCC_OPTIMIZATION_LEVEL: s
+
+targets:
+  PDFXReader:
+    type: application
+    platform: macOS
+    deploymentTarget: "12.0"
+    info:
+      path: PDFXReader/Info.plist
+    sources:
+      - path: .
+        excludes:
+          - PDFXCore/**
+          - project.yml
+          - BUILD.md
+          - "*.clangd"
+        type: group
+      - path: PDFXCore
+        type: group
+    settings:
+      base:
+        SWIFT_VERSION: "5.9"
+        SWIFT_OBJC_BRIDGING_HEADER: PDFXCore/PDFXBridge.h
+        CLANG_CXX_LANGUAGE_STANDARD: c++17
+        CLANG_CXX_LIBRARY: libc++
+        MACOSX_DEPLOYMENT_TARGET: "12.0"
+        ENABLE_HARDENED_RUNTIME: YES
+        INFOPLIST_FILE: PDFXReader/Info.plist
+        HEADER_SEARCH_PATHS:
+          - $(PROJECT_DIR)/vendor
+          - $(HOMEBREW_PREFIX)/include
+        OTHER_LDFLAGS:
+          - -lmupdf
+          - -lmupdf-third
+          - -lz
+          - -lc++
+        LIBRARY_SEARCH_PATHS:
+          - $(HOMEBREW_PREFIX)/lib
+      configs:
+        Debug:
+          GCC_OPTIMIZATION_LEVEL: "0"
+          GCC_PREPROCESSOR_DEFINITIONS:
+            - DEBUG=1
+            - $(inherited)
+        Release:
+          GCC_OPTIMIZATION_LEVEL: s
+
+schemes:
+  PDFXReader:
+    build:
+      targets:
+        PDFXReader: all
+    run:
+      config: Debug
+    test:
+      config: Debug
+    profile:
+      config: Release
+    analyze:
+      config: Debug
+    archive:
+      config: Release

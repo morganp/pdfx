@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
+    "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+
+    <!-- ------------------------------------------------------------------ -->
+    <!-- Basic bundle info                                                    -->
+    <!-- ------------------------------------------------------------------ -->
+    <key>CFBundleName</key>
+    <string>PDFXReader</string>
+
+    <key>CFBundleDisplayName</key>
+    <string>PDFXReader</string>
+
+    <key>CFBundleIdentifier</key>
+    <string>com.pdfxreader.PDFXReader</string>
+
+    <key>CFBundleVersion</key>
+    <string>1</string>
+
+    <key>CFBundleShortVersionString</key>
+    <string>0.1.0</string>
+
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
+
+    <key>CFBundleExecutable</key>
+    <string>$(EXECUTABLE_NAME)</string>
+
+    <key>CFBundleInfoDictionaryVersion</key>
+    <string>6.0</string>
+
+    <key>NSPrincipalClass</key>
+    <string>NSApplication</string>
+
+    <key>NSHighResolutionCapable</key>
+    <true/>
+
+    <!-- ------------------------------------------------------------------ -->
+    <!-- Document type association (.pdfx)                                   -->
+    <!-- ------------------------------------------------------------------ -->
+    <key>CFBundleDocumentTypes</key>
+    <array>
+        <dict>
+            <key>CFBundleTypeName</key>
+            <string>PDFX Document</string>
+
+            <key>CFBundleTypeRole</key>
+            <string>Viewer</string>
+
+            <!-- UTI declared below in UTImportedTypeDeclarations -->
+            <key>LSItemContentTypes</key>
+            <array>
+                <string>com.pdfxreader.pdfx</string>
+            </array>
+
+            <key>CFBundleTypeExtensions</key>
+            <array>
+                <string>pdfx</string>
+            </array>
+
+            <key>CFBundleTypeMIMETypes</key>
+            <array>
+                <string>application/vnd.pdfx+zip</string>
+            </array>
+
+            <!-- Rank Viewer means another app could be set as the default. -->
+            <key>LSHandlerRank</key>
+            <string>Owner</string>
+        </dict>
+    </array>
+
+    <!-- ------------------------------------------------------------------ -->
+    <!-- Imported UTI declaration                                             -->
+    <!-- The .pdfx format is not registered with Apple, so we import it.     -->
+    <!-- ------------------------------------------------------------------ -->
+    <key>UTImportedTypeDeclarations</key>
+    <array>
+        <dict>
+            <key>UTTypeIdentifier</key>
+            <string>com.pdfxreader.pdfx</string>
+
+            <key>UTTypeDescription</key>
+            <string>PDFX Document</string>
+
+            <key>UTTypeConformsTo</key>
+            <array>
+                <!-- .pdfx is a ZIP container, so it conforms to public.zip-archive -->
+                <string>public.zip-archive</string>
+                <string>public.data</string>
+            </array>
+
+            <key>UTTypeTagSpecification</key>
+            <dict>
+                <key>public.filename-extension</key>
+                <array>
+                    <string>pdfx</string>
+                </array>
+                <key>public.mime-type</key>
+                <array>
+                    <string>application/vnd.pdfx+zip</string>
+                </array>
+            </dict>
+        </dict>
+    </array>
+
+</dict>
+</plist>

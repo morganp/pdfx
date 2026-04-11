@@ -1,0 +1,103 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://pdfx.format/schema/overlays.schema.json",
+  "title": "PDFX Accessibility Overlays",
+  "description": "Schema for accessibility/overlays.json defining color overlay profiles for visual accessibility needs",
+  "$comment": "Example profiles:\n\n1. 'default' - Standard white background, no color overlay applied:\n   { \"id\": \"default\", \"name\": \"Default\", \"description\": \"Standard white background with no overlay\", \"page_background\": \"#FFFFFF\", \"overlay_opacity\": 0, \"text_color_override\": null, \"reflow_css_vars\": {} }\n\n2. 'scotopic-amber' - Amber tint for scotopic sensitivity and Irlen syndrome:\n   { \"id\": \"scotopic-amber\", \"name\": \"Scotopic Amber\", \"description\": \"Warm amber tint reduces visual stress for scotopic sensitivity and Irlen syndrome\", \"page_background\": \"#FFF8E1\", \"overlay_color\": \"#FFB300\", \"overlay_opacity\": 0.15, \"overlay_blend_mode\": \"multiply\", \"text_color_override\": \"#1A1A00\", \"reflow_css_vars\": { \"--pdfx-bg\": \"#FFF8E1\", \"--pdfx-text\": \"#1A1A00\", \"--pdfx-link\": \"#7B5800\" } }\n\n3. 'high-contrast-dark' - Dark mode high contrast for low vision:\n   { \"id\": \"high-contrast-dark\", \"name\": \"High Contrast Dark\", \"description\": \"Dark background with bright text for users who require high contrast\", \"page_background\": \"#000000\", \"overlay_color\": \"#000000\", \"overlay_opacity\": 0.85, \"overlay_blend_mode\": \"normal\", \"text_color_override\": \"#FFFF00\", \"reflow_css_vars\": { \"--pdfx-bg\": \"#000000\", \"--pdfx-text\": \"#FFFF00\", \"--pdfx-link\": \"#00FFFF\", \"--pdfx-border\": \"#FFFFFF\" } }",
+  "type": "object",
+  "required": ["profiles", "active_profile"],
+  "additionalProperties": false,
+  "properties": {
+    "profiles": {
+      "type": "array",
+      "description": "Collection of named visual accessibility overlay profiles",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/definitions/overlayProfile"
+      }
+    },
+    "active_profile": {
+      "description": "ID of the currently active overlay profile, or null if no overlay is active",
+      "oneOf": [
+        { "type": "string" },
+        { "type": "null" }
+      ]
+    },
+    "user_custom": {
+      "description": "An inline user-defined overlay profile that overrides all named profiles when active",
+      "oneOf": [
+        { "$ref": "#/definitions/overlayProfile" },
+        { "type": "null" }
+      ]
+    }
+  },
+  "definitions": {
+    "overlayProfile": {
+      "type": "object",
+      "description": "A named visual overlay profile that modifies page rendering for accessibility",
+      "required": ["id", "name"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for this profile used in active_profile references"
+        },
+        "name": {
+          "type": "string",
+          "description": "Human-readable display name for this profile"
+        },
+        "description": {
+          "type": "string",
+          "description": "Optional longer description explaining the intended use case for this profile"
+        },
+        "page_background": {
+          "type": "string",
+          "description": "CSS color value applied as the page background behind all content layers",
+          "pattern": "^#[0-9A-Fa-f]{3}([0-9A-Fa-f]{3})?$",
+          "examples": ["#FFFFFF", "#FFF8E1", "#000000"]
+        },
+        "overlay_color": {
+          "type": "string",
+          "description": "CSS hex color of the tint layer applied above page content",
+          "pattern": "^#[0-9A-Fa-f]{3}([0-9A-Fa-f]{3})?$",
+          "examples": ["#FFB300", "#000000"]
+        },
+        "overlay_opacity": {
+          "type": "number",
+          "description": "Opacity of the color overlay layer from 0.0 (transparent) to 1.0 (opaque)",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "overlay_blend_mode": {
+          "type": "string",
+          "description": "CSS mix-blend-mode used when compositing the overlay color over page content",
+          "enum": ["normal", "multiply", "screen", "overlay"]
+        },
+        "text_color_override": {
+          "description": "CSS color to force on all text in reflow mode, or null to keep original colors",
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^#[0-9A-Fa-f]{3}([0-9A-Fa-f]{3})?$"
+            },
+            { "type": "null" }
+          ]
+        },
+        "reflow_css_vars": {
+          "type": "object",
+          "description": "Free-form map of CSS custom properties injected into the reflow HTML document root",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "examples": [
+            {
+              "--pdfx-bg": "#FFF8E1",
+              "--pdfx-text": "#1A1A00",
+              "--pdfx-link": "#7B5800"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

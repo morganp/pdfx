@@ -1,0 +1,41 @@
+---
+# All C++ source files and plain C++ headers in this directory
+If:
+  PathMatch: .*\.(cpp|hpp)
+CompileFlags:
+  Add:
+    - -x
+    - c++
+    - -std=c++17
+    - -mmacosx-version-min=12.0
+    - -I../../../../vendor
+    - -I/opt/homebrew/include
+    - -DPDFX_STUB_BUILD
+
+---
+# .h files that are pure C++ (container and renderer)
+If:
+  PathMatch: .*(PDFXContainer|PDFXPageRenderer)\.h
+CompileFlags:
+  Add:
+    - -x
+    - c++
+    - -std=c++17
+    - -mmacosx-version-min=12.0
+    - -I../../../../vendor
+    - -I/opt/homebrew/include
+    - -DPDFX_STUB_BUILD
+
+---
+# Objective-C++ bridge files
+If:
+  PathMatch: .*PDFXBridge\.(h|mm)
+CompileFlags:
+  Add:
+    - -x
+    - objective-c++
+    - -std=c++17
+    - -mmacosx-version-min=12.0
+    - -I../../../../vendor
+    - -I/opt/homebrew/include
+    - -DPDFX_STUB_BUILD

@@ -1,0 +1,432 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		077BFBA0E704C0F34C566F31 /* PDFXPageRenderer.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 07A028CA139673314C9825A6 /* PDFXPageRenderer.cpp */; };
+		2257D530504FA6E914BE3426 /* PDFXDocument.swift in Sources */ = {isa = PBXBuildFile; fileRef = D90D75870FBCED2F08F51309 /* PDFXDocument.swift */; };
+		3B8EAB9C4547733DFB5D3CA7 /* PDFXContainer.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 7A4F9998EE0F4F1D0DD133C9 /* PDFXContainer.cpp */; };
+		487345E55A4EBBC06C91F899 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 903BE8697B803429095EDD69 /* ContentView.swift */; };
+		8114BD59E13A1DDBD88A2010 /* PDFXReaderApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7FE7D0773362B71B2B498FDF /* PDFXReaderApp.swift */; };
+		B57D03049AAD1F03E3A35652 /* Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 30FA941A27FE8F56214BE9FB /* Info.plist */; };
+		B9283F4035C1832272ED4354 /* Shaders.metal in Sources */ = {isa = PBXBuildFile; fileRef = 6C62E0A2FB98FB9D3D4075AB /* Shaders.metal */; };
+		BC13676064FA7D4397A6E3BC /* ThumbnailSidebar.swift in Sources */ = {isa = PBXBuildFile; fileRef = EB3FED22F2C09860402C654C /* ThumbnailSidebar.swift */; };
+		CA0A4F826BB5D523B000F678 /* PDFXBridge.mm in Sources */ = {isa = PBXBuildFile; fileRef = 992F0CFB4900C607D805C846 /* PDFXBridge.mm */; };
+		FB142D5DBA603A44CD3BA4C6 /* PageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 67C0D2E62C1BC5C630B25EF7 /* PageView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		07A028CA139673314C9825A6 /* PDFXPageRenderer.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = PDFXPageRenderer.cpp; sourceTree = "<group>"; };
+		0A949A2BAFB7EA1E52E19830 /* PDFXContainer.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = PDFXContainer.h; sourceTree = "<group>"; };
+		30FA941A27FE8F56214BE9FB /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		458773AE482366B8A5016C00 /* .clangd */ = {isa = PBXFileReference; path = .clangd; sourceTree = "<group>"; };
+		67C0D2E62C1BC5C630B25EF7 /* PageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PageView.swift; sourceTree = "<group>"; };
+		6C62E0A2FB98FB9D3D4075AB /* Shaders.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = Shaders.metal; sourceTree = "<group>"; };
+		7A4F9998EE0F4F1D0DD133C9 /* PDFXContainer.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = PDFXContainer.cpp; sourceTree = "<group>"; };
+		7FE7D0773362B71B2B498FDF /* PDFXReaderApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PDFXReaderApp.swift; sourceTree = "<group>"; };
+		903BE8697B803429095EDD69 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		96F8821220CE3640790BA076 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		992F0CFB4900C607D805C846 /* PDFXBridge.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = PDFXBridge.mm; sourceTree = "<group>"; };
+		CBFB53854ADDDFC9839922D1 /* PDFXReader.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PDFXReader.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		D90D75870FBCED2F08F51309 /* PDFXDocument.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PDFXDocument.swift; sourceTree = "<group>"; };
+		E34F424DD43CBE7F50CCA52C /* PDFXPageRenderer.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = PDFXPageRenderer.h; sourceTree = "<group>"; };
+		EB3FED22F2C09860402C654C /* ThumbnailSidebar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThumbnailSidebar.swift; sourceTree = "<group>"; };
+		EE6EB03D7C9128FA9D571FAA /* PDFXBridge.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = PDFXBridge.h; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		04BFE1BEACF875B761FC44DF /* PDFXReader */ = {
+			isa = PBXGroup;
+			children = (
+				96F8821220CE3640790BA076 /* Info.plist */,
+			);
+			path = PDFXReader;
+			sourceTree = "<group>";
+		};
+		055510CC31CC6D6484986880 /* PDFXReader */ = {
+			isa = PBXGroup;
+			children = (
+				903BE8697B803429095EDD69 /* ContentView.swift */,
+				30FA941A27FE8F56214BE9FB /* Info.plist */,
+				67C0D2E62C1BC5C630B25EF7 /* PageView.swift */,
+				D90D75870FBCED2F08F51309 /* PDFXDocument.swift */,
+				7FE7D0773362B71B2B498FDF /* PDFXReaderApp.swift */,
+				6C62E0A2FB98FB9D3D4075AB /* Shaders.metal */,
+				EB3FED22F2C09860402C654C /* ThumbnailSidebar.swift */,
+				04BFE1BEACF875B761FC44DF /* PDFXReader */,
+			);
+			name = PDFXReader;
+			path = .;
+			sourceTree = "<group>";
+		};
+		752DF4DFF11497EBE0EFCC2C /* PDFXCore */ = {
+			isa = PBXGroup;
+			children = (
+				458773AE482366B8A5016C00 /* .clangd */,
+				EE6EB03D7C9128FA9D571FAA /* PDFXBridge.h */,
+				992F0CFB4900C607D805C846 /* PDFXBridge.mm */,
+				7A4F9998EE0F4F1D0DD133C9 /* PDFXContainer.cpp */,
+				0A949A2BAFB7EA1E52E19830 /* PDFXContainer.h */,
+				07A028CA139673314C9825A6 /* PDFXPageRenderer.cpp */,
+				E34F424DD43CBE7F50CCA52C /* PDFXPageRenderer.h */,
+			);
+			path = PDFXCore;
+			sourceTree = "<group>";
+		};
+		BB893C04E8ACED5959ED9AE0 = {
+			isa = PBXGroup;
+			children = (
+				752DF4DFF11497EBE0EFCC2C /* PDFXCore */,
+				04BFE1BEACF875B761FC44DF /* PDFXReader */,
+				055510CC31CC6D6484986880 /* PDFXReader */,
+				EF21B09130098E3C78C88947 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		EF21B09130098E3C78C88947 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				CBFB53854ADDDFC9839922D1 /* PDFXReader.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		DE36CAA94CD69834E10C1368 /* PDFXReader */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B12E146F8AD8FD80369B2C99 /* Build configuration list for PBXNativeTarget "PDFXReader" */;
+			buildPhases = (
+				76EB0D10195AA8301F6BFDAC /* Sources */,
+				F65020C99D1E2ABF82526268 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = PDFXReader;
+			packageProductDependencies = (
+			);
+			productName = PDFXReader;
+			productReference = CBFB53854ADDDFC9839922D1 /* PDFXReader.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		3BDDE8354BDF608EEF044EFC /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+				};
+			};
+			buildConfigurationList = E7578216873D3C025D2845ED /* Build configuration list for PBXProject "PDFXReader" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = BB893C04E8ACED5959ED9AE0;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = EF21B09130098E3C78C88947 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				DE36CAA94CD69834E10C1368 /* PDFXReader */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		F65020C99D1E2ABF82526268 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B57D03049AAD1F03E3A35652 /* Info.plist in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		76EB0D10195AA8301F6BFDAC /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				487345E55A4EBBC06C91F899 /* ContentView.swift in Sources */,
+				CA0A4F826BB5D523B000F678 /* PDFXBridge.mm in Sources */,
+				3B8EAB9C4547733DFB5D3CA7 /* PDFXContainer.cpp in Sources */,
+				2257D530504FA6E914BE3426 /* PDFXDocument.swift in Sources */,
+				077BFBA0E704C0F34C566F31 /* PDFXPageRenderer.cpp in Sources */,
+				8114BD59E13A1DDBD88A2010 /* PDFXReaderApp.swift in Sources */,
+				FB142D5DBA603A44CD3BA4C6 /* PageView.swift in Sources */,
+				B9283F4035C1832272ED4354 /* Shaders.metal in Sources */,
+				BC13676064FA7D4397A6E3BC /* ThumbnailSidebar.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		064984174FBE275C57C7C5A3 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "c++17";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				HEADER_SEARCH_PATHS = (
+					"$(PROJECT_DIR)/vendor",
+					"$(HOMEBREW_PREFIX)/include",
+				);
+				HOMEBREW_PREFIX = /opt/homebrew;
+				INFOPLIST_FILE = Info.plist;
+				LIBRARY_SEARCH_PATHS = (
+					"$(HOMEBREW_PREFIX)/lib",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 12.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				OTHER_LDFLAGS = (
+					"-lmupdf",
+					"-lmupdf-third",
+					"-lz",
+					"-lc++",
+				);
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OBJC_BRIDGING_HEADER = PDFXCore/PDFXBridge.h;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.9;
+			};
+			name = Debug;
+		};
+		72E49F8E96FF366C6A73CEF2 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_CXX_LANGUAGE_STANDARD = "c++17";
+				CLANG_CXX_LIBRARY = "libc++";
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GCC_OPTIMIZATION_LEVEL = s;
+				HEADER_SEARCH_PATHS = (
+					"$(PROJECT_DIR)/vendor",
+					"$(HOMEBREW_PREFIX)/include",
+				);
+				INFOPLIST_FILE = PDFXReader/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				LIBRARY_SEARCH_PATHS = (
+					"$(HOMEBREW_PREFIX)/lib",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 12.0;
+				OTHER_LDFLAGS = (
+					"-lmupdf",
+					"-lmupdf-third",
+					"-lz",
+					"-lc++",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.pdfxreader.PDFXReader;
+				SDKROOT = macosx;
+				SWIFT_OBJC_BRIDGING_HEADER = PDFXCore/PDFXBridge.h;
+				SWIFT_VERSION = 5.9;
+			};
+			name = Release;
+		};
+		922B2BC1E5CD2F4309F57881 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "c++17";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = s;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				HEADER_SEARCH_PATHS = (
+					"$(PROJECT_DIR)/vendor",
+					"$(HOMEBREW_PREFIX)/include",
+				);
+				HOMEBREW_PREFIX = /opt/homebrew;
+				INFOPLIST_FILE = Info.plist;
+				LIBRARY_SEARCH_PATHS = (
+					"$(HOMEBREW_PREFIX)/lib",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 12.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				OTHER_LDFLAGS = (
+					"-lmupdf",
+					"-lmupdf-third",
+					"-lz",
+					"-lc++",
+				);
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OBJC_BRIDGING_HEADER = PDFXCore/PDFXBridge.h;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.9;
+			};
+			name = Release;
+		};
+		A05072EAAAE7B2BAF9AE516F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_CXX_LANGUAGE_STANDARD = "c++17";
+				CLANG_CXX_LIBRARY = "libc++";
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				HEADER_SEARCH_PATHS = (
+					"$(PROJECT_DIR)/vendor",
+					"$(HOMEBREW_PREFIX)/include",
+				);
+				INFOPLIST_FILE = PDFXReader/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				LIBRARY_SEARCH_PATHS = (
+					"$(HOMEBREW_PREFIX)/lib",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 12.0;
+				OTHER_LDFLAGS = (
+					"-lmupdf",
+					"-lmupdf-third",
+					"-lz",
+					"-lc++",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.pdfxreader.PDFXReader;
+				SDKROOT = macosx;
+				SWIFT_OBJC_BRIDGING_HEADER = PDFXCore/PDFXBridge.h;
+				SWIFT_VERSION = 5.9;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		B12E146F8AD8FD80369B2C99 /* Build configuration list for PBXNativeTarget "PDFXReader" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A05072EAAAE7B2BAF9AE516F /* Debug */,
+				72E49F8E96FF366C6A73CEF2 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		E7578216873D3C025D2845ED /* Build configuration list for PBXProject "PDFXReader" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				064984174FBE275C57C7C5A3 /* Debug */,
+				922B2BC1E5CD2F4309F57881 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 3BDDE8354BDF608EEF044EFC /* Project object */;
+}
