@@ -14,10 +14,15 @@ NS_ASSUME_NONNULL_BEGIN
 // ---------------------------------------------------------------------------
 @interface PDFXDocumentBridge : NSObject
 
-/// Opens the .pdfx archive at path.
+/// Opens a .pdfx archive at path.
 /// Returns nil and populates error on failure.
 - (nullable instancetype)initWithPath:(NSString*)path
                                 error:(NSError* _Nullable __autoreleasing*)error;
+
+/// Opens a plain .pdf file at path.
+/// Returns nil and populates error on failure.
+- (nullable instancetype)initWithPDFPath:(NSString*)path
+                                   error:(NSError* _Nullable __autoreleasing*)error;
 
 /// Total number of pages in the document spine.
 @property (readonly) NSInteger pageCount;
@@ -26,10 +31,15 @@ NS_ASSUME_NONNULL_BEGIN
 /// Returns CGSizeZero if the index is out of range.
 - (CGSize)pageSizeAtIndex:(NSInteger)index;
 
-/// Returns the absolute filesystem path to the extracted PDF stream for the
-/// page at the given index.  This path is passed to PDFXPageRendererBridge.
+/// Returns the absolute filesystem path to the PDF for the page at the given
+/// index.  Pass this to PDFXPageRendererBridge along with -pageIndexAtIndex:.
 /// Returns nil if the index is out of range.
 - (nullable NSString*)vectorContentPathAtIndex:(NSInteger)index;
+
+/// Returns the 0-based page index within the PDF file for the given spine index.
+/// For .pdfx documents each spine entry is a single-page stream so this is
+/// always 0.  For plain PDF documents it equals the spine index.
+- (NSInteger)pageIndexAtIndex:(NSInteger)index;
 
 /// Returns an array of overlay-profile dictionaries, each with keys:
 ///   "id"        : NSString
@@ -51,9 +61,11 @@ NS_ASSUME_NONNULL_BEGIN
 // ---------------------------------------------------------------------------
 @interface PDFXPageRendererBridge : NSObject
 
-/// Opens the single-page PDF at pdfStreamPath with MuPDF.
+/// Opens the PDF at pdfStreamPath and targets the page at pageIndex (0-based).
+/// Use pageIndex 0 for single-page PDF streams extracted from a .pdfx container.
 /// Returns nil and populates error on failure.
 - (nullable instancetype)initWithPDFStreamPath:(NSString*)path
+                                     pageIndex:(NSInteger)pageIndex
                                          error:(NSError* _Nullable __autoreleasing*)error;
 
 /// Rasterises the page to a flat RGBA byte buffer at the given pixel dimensions.

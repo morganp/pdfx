@@ -13,7 +13,8 @@ namespace pdfx {
 // Constructor
 // ---------------------------------------------------------------------------
 
-PDFXPageRenderer::PDFXPageRenderer(const std::string& pdfStreamPath) {
+PDFXPageRenderer::PDFXPageRenderer(const std::string& pdfStreamPath, int pageIndex) {
+    m_pageIndex = pageIndex;
     // Create a MuPDF context with the default allocator and no store limit.
     m_ctx = fz_new_context(nullptr, nullptr, FZ_STORE_UNLIMITED);
     if (!m_ctx) {
@@ -69,10 +70,21 @@ PDFXPageRenderer::PDFXPageRenderer(const std::string& pdfStreamPath) {
             "PDF document contains no pages: " + pdfStreamPath);
     }
 
-    // Read page 0 bounds to cache the page dimensions.
+    if (m_pageIndex < 0 || m_pageIndex >= count) {
+        fz_drop_document(m_ctx, m_doc);
+        fz_drop_context(m_ctx);
+        m_doc = nullptr;
+        m_ctx = nullptr;
+        throw std::runtime_error(
+            "pageIndex " + std::to_string(m_pageIndex)
+            + " out of range [0, " + std::to_string(count) + "): "
+            + pdfStreamPath);
+    }
+
+    // Read the target page bounds to cache the page dimensions.
     fz_page* page = nullptr;
     fz_try(m_ctx) {
-        page = fz_load_page(m_ctx, m_doc, 0);
+        page = fz_load_page(m_ctx, m_doc, m_pageIndex);
     }
     fz_catch(m_ctx) {
         fz_drop_document(m_ctx, m_doc);
@@ -142,7 +154,7 @@ PDFXPageRenderer::render(int targetWidth, int targetHeight) const {
     fz_pixmap* pix   = nullptr;
 
     fz_try(m_ctx) {
-        page = fz_load_page(m_ctx, m_doc, 0);
+        page = fz_load_page(m_ctx, m_doc, m_pageIndex);
     }
     fz_catch(m_ctx) {
         throw std::runtime_error(

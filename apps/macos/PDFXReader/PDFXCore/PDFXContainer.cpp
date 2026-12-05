@@ -298,6 +298,85 @@ std::unique_ptr<PDFXContainer> PDFXContainer::open(const std::string& path) {
 }
 
 // ---------------------------------------------------------------------------
+// PDFXContainer::openPDF
+// ---------------------------------------------------------------------------
+
+std::unique_ptr<PDFXContainer> PDFXContainer::openPDF(const std::string& path) {
+    if (!fs::exists(path)) {
+        throw std::runtime_error("File not found: " + path);
+    }
+    if (!fs::is_regular_file(path)) {
+        throw std::runtime_error("Path is not a regular file: " + path);
+    }
+
+    // Use MuPDF to open the PDF and enumerate pages.
+    fz_context* ctx = fz_new_context(nullptr, nullptr, FZ_STORE_DEFAULT);
+    if (!ctx) {
+        throw std::runtime_error("fz_new_context failed");
+    }
+
+    fz_document* doc = nullptr;
+
+    fz_try(ctx) {
+        fz_register_document_handlers(ctx);
+        doc = fz_open_document(ctx, path.c_str());
+    }
+    fz_catch(ctx) {
+        fz_drop_context(ctx);
+        throw std::runtime_error(
+            std::string("Cannot open PDF: ") + fz_caught_message(ctx));
+    }
+
+    int count = 0;
+    fz_try(ctx) {
+        count = fz_count_pages(ctx, doc);
+    }
+    fz_catch(ctx) {
+        fz_drop_document(ctx, doc);
+        fz_drop_context(ctx);
+        throw std::runtime_error(
+            std::string("fz_count_pages failed: ") + fz_caught_message(ctx));
+    }
+
+    if (count < 1) {
+        fz_drop_document(ctx, doc);
+        fz_drop_context(ctx);
+        throw std::runtime_error("PDF contains no pages: " + path);
+    }
+
+    auto container             = std::unique_ptr<PDFXContainer>(new PDFXContainer());
+    container->m_extractedRoot = path; // not a directory - used for identification only
+
+    for (int i = 0; i < count; ++i) {
+        fz_rect bounds = fz_empty_rect;
+        fz_page* page  = nullptr;
+
+        fz_try(ctx) {
+            page   = fz_load_page(ctx, doc, i);
+            bounds = fz_bound_page(ctx, page);
+        }
+        fz_catch(ctx) {
+            // Use zero dimensions on error; the renderer will handle it.
+        }
+        if (page) fz_drop_page(ctx, page);
+
+        PageInfo info;
+        info.pageId           = "page-" + std::to_string(i + 1);
+        info.vectorContentPath = path;
+        info.pageIndex        = i;
+        info.widthPt          = static_cast<double>(bounds.x1 - bounds.x0);
+        info.heightPt         = static_cast<double>(bounds.y1 - bounds.y0);
+
+        container->m_spine.push_back(std::move(info));
+    }
+
+    fz_drop_document(ctx, doc);
+    fz_drop_context(ctx);
+
+    return container;
+}
+
+// ---------------------------------------------------------------------------
 // Accessors
 // ---------------------------------------------------------------------------
 

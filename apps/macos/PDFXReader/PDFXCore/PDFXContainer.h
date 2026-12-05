@@ -23,8 +23,9 @@ public:
     struct PageInfo {
         double      widthPt;            // page width in PDF points
         double      heightPt;           // page height in PDF points
-        std::string vectorContentPath;  // absolute path to the extracted PDF stream
+        std::string vectorContentPath;  // absolute path to the PDF (stream or full PDF)
         std::string pageId;             // unique page identifier from the manifest
+        int         pageIndex = 0;      // 0-based page index within vectorContentPath
     };
 
     /// A named colour overlay profile loaded from accessibility/overlays.json.
@@ -42,13 +43,20 @@ public:
     // Factory
     // -------------------------------------------------------------------------
 
-    /// Opens a .pdfx file at the given filesystem path.
+    /// Opens a .pdfx archive at the given filesystem path.
     /// Validates magic bytes, extracts the ZIP to a temp directory, parses the
     /// manifest, loads all page descriptors and overlay profiles.
     ///
     /// Throws std::runtime_error on any failure (file not found, bad magic,
     /// corrupt archive, malformed JSON, missing required manifest fields).
     static std::unique_ptr<PDFXContainer> open(const std::string& path);
+
+    /// Opens a plain PDF file as a read-only PDFXContainer.
+    /// Each PDF page is mapped to a PageInfo with vectorContentPath = path
+    /// and pageIndex = the 0-based page number.  No overlay profiles are loaded.
+    ///
+    /// Throws std::runtime_error on any failure (file not found, MuPDF error).
+    static std::unique_ptr<PDFXContainer> openPDF(const std::string& path);
 
     // -------------------------------------------------------------------------
     // Accessors

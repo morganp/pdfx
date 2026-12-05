@@ -11,6 +11,12 @@ extension UTType {
         importedAs: "com.pdfxreader.pdfx",
         conformingTo: .zip
     )
+
+    /// Explicit import of com.adobe.pdf so the DocumentGroup file picker
+    /// includes PDF files in its allowed-types filter.  Using UTType.pdf
+    /// (the system static property) can fail to register with NSOpenPanel
+    /// on some macOS versions; declaring it here ensures it works.
+    static let pdfDocument = UTType(importedAs: "com.adobe.pdf")
 }
 
 // MARK: - PDFXDocument
@@ -22,7 +28,7 @@ final class PDFXDocument: FileDocument {
 
     // MARK: FileDocument conformance
 
-    static var readableContentTypes: [UTType] { [.pdfxDocument] }
+    static var readableContentTypes: [UTType] { [.pdfxDocument, .pdfDocument] }
 
     // PDFXReader is view-only - writing is not supported in Phase 1.
     static var writableContentTypes: [UTType] { [] }
@@ -45,19 +51,28 @@ final class PDFXDocument: FileDocument {
             throw CocoaError(.fileReadCorruptFile)
         }
 
-        // Write to a temp file so PDFXContainer can open it by path.
+        let isPDF = configuration.contentType.conforms(to: .pdfDocument)
+
+        // Write to a temp file so the C++ bridge can open it by path.
         let tmpDir  = FileManager.default.temporaryDirectory
-        let tmpFile = tmpDir.appendingPathComponent(
-            UUID().uuidString + ".pdfx"
-        )
+        let ext     = isPDF ? ".pdf" : ".pdfx"
+        let tmpFile = tmpDir.appendingPathComponent(UUID().uuidString + ext)
         try data.write(to: tmpFile, options: .atomic)
         self.tempURL = tmpFile
 
-        // Swift imports initWithPath:error: as a throwing init (or optional init).
-        // try? handles both cases: returns nil on throw or on nil return.
-        self.bridge = try? PDFXDocumentBridge(path: tmpFile.path)
+        if isPDF {
+            self.bridge = try? PDFXDocumentBridge(pdfPath: tmpFile.path)
+        } else {
+            self.bridge = try? PDFXDocumentBridge(path: tmpFile.path)
+            // Fallback: file has a .pdfx extension but is actually a plain PDF
+            // (e.g. renamed file). Try opening it as PDF if PDFX parsing failed.
+            if self.bridge == nil {
+                self.bridge = try? PDFXDocumentBridge(pdfPath: tmpFile.path)
+            }
+        }
+
         if self.bridge == nil {
-            NSLog("[PDFXDocument] Failed to open archive at %@", tmpFile.path)
+            NSLog("[PDFXDocument] Failed to open file at %@", tmpFile.path)
         }
     }
 

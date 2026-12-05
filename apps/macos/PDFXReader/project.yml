@@ -43,8 +43,6 @@ targets:
     type: application
     platform: macOS
     deploymentTarget: "12.0"
-    info:
-      path: PDFXReader/Info.plist
     sources:
       - path: .
         excludes:
@@ -63,7 +61,7 @@ targets:
         CLANG_CXX_LIBRARY: libc++
         MACOSX_DEPLOYMENT_TARGET: "12.0"
         ENABLE_HARDENED_RUNTIME: YES
-        INFOPLIST_FILE: PDFXReader/Info.plist
+        INFOPLIST_FILE: Info.plist
         HEADER_SEARCH_PATHS:
           - $(PROJECT_DIR)/vendor
           - $(HOMEBREW_PREFIX)/include

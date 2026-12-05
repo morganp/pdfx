@@ -36,9 +36,10 @@ public:
     // -------------------------------------------------------------------------
 
     /// Opens the PDF at pdfStreamPath with MuPDF.
-    /// Throws std::runtime_error if MuPDF cannot open the file or if the
-    /// document contains no pages.
-    explicit PDFXPageRenderer(const std::string& pdfStreamPath);
+    /// pageIndex selects which page to render (0-based); defaults to 0.
+    /// Throws std::runtime_error if MuPDF cannot open the file, if the
+    /// document contains no pages, or if pageIndex is out of range.
+    explicit PDFXPageRenderer(const std::string& pdfStreamPath, int pageIndex = 0);
 
     /// Releases the MuPDF document and context.
     ~PDFXPageRenderer();
@@ -76,8 +77,9 @@ public:
     double pageHeightPt() const;
 
 private:
-    fz_context*  m_ctx  = nullptr;
-    fz_document* m_doc  = nullptr;
+    fz_context*  m_ctx      = nullptr;
+    fz_document* m_doc      = nullptr;
+    int          m_pageIndex = 0;
     double       m_widthPt  = 0.0;
     double       m_heightPt = 0.0;
 };

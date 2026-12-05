@@ -38,7 +38,7 @@
     <true/>
 
     <!-- ------------------------------------------------------------------ -->
-    <!-- Document type association (.pdfx)                                   -->
+    <!-- Document type associations                                          -->
     <!-- ------------------------------------------------------------------ -->
     <key>CFBundleDocumentTypes</key>
     <array>
@@ -49,7 +49,6 @@
             <key>CFBundleTypeRole</key>
             <string>Viewer</string>
 
-            <!-- UTI declared below in UTImportedTypeDeclarations -->
             <key>LSItemContentTypes</key>
             <array>
                 <string>com.pdfxreader.pdfx</string>
@@ -65,15 +64,39 @@
                 <string>application/vnd.pdfx+zip</string>
             </array>
 
-            <!-- Rank Viewer means another app could be set as the default. -->
             <key>LSHandlerRank</key>
             <string>Owner</string>
+        </dict>
+        <dict>
+            <key>CFBundleTypeName</key>
+            <string>PDF Document</string>
+
+            <key>CFBundleTypeRole</key>
+            <string>Viewer</string>
+
+            <key>LSItemContentTypes</key>
+            <array>
+                <string>com.adobe.pdf</string>
+            </array>
+
+            <key>CFBundleTypeExtensions</key>
+            <array>
+                <string>pdf</string>
+            </array>
+
+            <key>CFBundleTypeMIMETypes</key>
+            <array>
+                <string>application/pdf</string>
+            </array>
+
+            <!-- Alternate rank keeps Preview.app as the system default. -->
+            <key>LSHandlerRank</key>
+            <string>Alternate</string>
         </dict>
     </array>
 
     <!-- ------------------------------------------------------------------ -->
-    <!-- Imported UTI declaration                                             -->
-    <!-- The .pdfx format is not registered with Apple, so we import it.     -->
+    <!-- Imported UTI declaration for .pdfx                                  -->
     <!-- ------------------------------------------------------------------ -->
     <key>UTImportedTypeDeclarations</key>
     <array>
@@ -86,7 +109,6 @@
 
             <key>UTTypeConformsTo</key>
             <array>
-                <!-- .pdfx is a ZIP container, so it conforms to public.zip-archive -->
                 <string>public.zip-archive</string>
                 <string>public.data</string>
             </array>

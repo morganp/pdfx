@@ -160,7 +160,8 @@ final class PDFXMetalView: MTKView {
         guard let path = document.bridge?.vectorContentPath(at: idx) else {
             pageRenderer = nil; return
         }
-        pageRenderer = try? PDFXPageRendererBridge(pdfStreamPath: path)
+        let pageIdx = document.bridge?.pageIndex(at: idx) ?? 0
+        pageRenderer = try? PDFXPageRendererBridge(pdfStreamPath: path, pageIndex: pageIdx)
         if pageRenderer == nil {
             NSLog("[PDFXMetalView] renderer init failed for page %d", idx)
         }

@@ -47,6 +47,21 @@ static NSError* errorFromException(const std::exception& e) {
     return self;
 }
 
+- (nullable instancetype)initWithPDFPath:(NSString*)path
+                                   error:(NSError* _Nullable __autoreleasing*)error {
+    self = [super init];
+    if (!self) return nil;
+
+    try {
+        _container = pdfx::PDFXContainer::openPDF(path.UTF8String);
+    } catch (const std::exception& e) {
+        if (error) *error = errorFromException(e);
+        return nil;
+    }
+
+    return self;
+}
+
 - (NSInteger)pageCount {
     if (!_container) return 0;
     return static_cast<NSInteger>(_container->pageCount());
@@ -71,6 +86,17 @@ static NSError* errorFromException(const std::exception& e) {
         return [NSString stringWithUTF8String:info.vectorContentPath.c_str()];
     } catch (...) {
         return nil;
+    }
+}
+
+- (NSInteger)pageIndexAtIndex:(NSInteger)index {
+    if (!_container) return 0;
+    try {
+        pdfx::PDFXContainer::PageInfo info =
+            _container->pageInfo(static_cast<int>(index));
+        return static_cast<NSInteger>(info.pageIndex);
+    } catch (...) {
+        return 0;
     }
 }
 
@@ -110,13 +136,15 @@ static NSError* errorFromException(const std::exception& e) {
 @implementation PDFXPageRendererBridge
 
 - (nullable instancetype)initWithPDFStreamPath:(NSString*)path
+                                     pageIndex:(NSInteger)pageIndex
                                          error:(NSError* _Nullable __autoreleasing*)error {
     self = [super init];
     if (!self) return nil;
 
     try {
         _renderer = std::make_unique<pdfx::PDFXPageRenderer>(
-            std::string(path.UTF8String));
+            std::string(path.UTF8String),
+            static_cast<int>(pageIndex));
     } catch (const std::exception& e) {
         if (error) *error = errorFromException(e);
         return nil;

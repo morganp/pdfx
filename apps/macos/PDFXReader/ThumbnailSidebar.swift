@@ -89,11 +89,13 @@ struct ThumbnailSidebar: View {
             rendering.remove(pageIndex)
             return
         }
+        let pdfPageIdx = document.bridge?.pageIndex(at: pageIndex) ?? 0
         let size = thumbPixelSize
 
         Task.detached(priority: .utility) {
             let image = await renderThumbnail(
                 vectorPath: vectorPath,
+                pdfPageIndex: pdfPageIdx,
                 pixelSize: size
             )
             await MainActor.run {
@@ -108,9 +110,9 @@ struct ThumbnailSidebar: View {
 
 /// Renders a thumbnail image for the PDF at vectorPath at the given square
 /// pixel size.  Returns a white placeholder NSImage if the renderer fails.
-private func renderThumbnail(vectorPath: String, pixelSize: Int) async -> NSImage {
+private func renderThumbnail(vectorPath: String, pdfPageIndex: Int, pixelSize: Int) async -> NSImage {
     // PDFXPageRendererBridge is not thread-safe; keep it on this Task's thread.
-    guard let renderer = try? PDFXPageRendererBridge(pdfStreamPath: vectorPath) else {
+    guard let renderer = try? PDFXPageRendererBridge(pdfStreamPath: vectorPath, pageIndex: pdfPageIndex) else {
         NSLog("[ThumbnailSidebar] renderer init failed for %@", vectorPath)
         return placeholderImage(size: pixelSize)
     }

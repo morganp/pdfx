@@ -12,16 +12,18 @@
 		3B8EAB9C4547733DFB5D3CA7 /* PDFXContainer.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 7A4F9998EE0F4F1D0DD133C9 /* PDFXContainer.cpp */; };
 		487345E55A4EBBC06C91F899 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 903BE8697B803429095EDD69 /* ContentView.swift */; };
 		8114BD59E13A1DDBD88A2010 /* PDFXReaderApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7FE7D0773362B71B2B498FDF /* PDFXReaderApp.swift */; };
-		B57D03049AAD1F03E3A35652 /* Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 30FA941A27FE8F56214BE9FB /* Info.plist */; };
 		B9283F4035C1832272ED4354 /* Shaders.metal in Sources */ = {isa = PBXBuildFile; fileRef = 6C62E0A2FB98FB9D3D4075AB /* Shaders.metal */; };
 		BC13676064FA7D4397A6E3BC /* ThumbnailSidebar.swift in Sources */ = {isa = PBXBuildFile; fileRef = EB3FED22F2C09860402C654C /* ThumbnailSidebar.swift */; };
+		BE2736A78A779DD7B1D8458C /* Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 96F8821220CE3640790BA076 /* Info.plist */; };
 		CA0A4F826BB5D523B000F678 /* PDFXBridge.mm in Sources */ = {isa = PBXBuildFile; fileRef = 992F0CFB4900C607D805C846 /* PDFXBridge.mm */; };
 		FB142D5DBA603A44CD3BA4C6 /* PageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 67C0D2E62C1BC5C630B25EF7 /* PageView.swift */; };
+		FD971607ED15A609F906AAA6 /* PDFXReader.xcodeproj in Resources */ = {isa = PBXBuildFile; fileRef = 1B2EB7AC0BD373D5A1469760 /* PDFXReader.xcodeproj */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		07A028CA139673314C9825A6 /* PDFXPageRenderer.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = PDFXPageRenderer.cpp; sourceTree = "<group>"; };
 		0A949A2BAFB7EA1E52E19830 /* PDFXContainer.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = PDFXContainer.h; sourceTree = "<group>"; };
+		1B2EB7AC0BD373D5A1469760 /* PDFXReader.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = PDFXReader.xcodeproj; sourceTree = "<group>"; };
 		30FA941A27FE8F56214BE9FB /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		458773AE482366B8A5016C00 /* .clangd */ = {isa = PBXFileReference; path = .clangd; sourceTree = "<group>"; };
 		67C0D2E62C1BC5C630B25EF7 /* PageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PageView.swift; sourceTree = "<group>"; };
@@ -54,6 +56,7 @@
 				30FA941A27FE8F56214BE9FB /* Info.plist */,
 				67C0D2E62C1BC5C630B25EF7 /* PageView.swift */,
 				D90D75870FBCED2F08F51309 /* PDFXDocument.swift */,
+				1B2EB7AC0BD373D5A1469760 /* PDFXReader.xcodeproj */,
 				7FE7D0773362B71B2B498FDF /* PDFXReaderApp.swift */,
 				6C62E0A2FB98FB9D3D4075AB /* Shaders.metal */,
 				EB3FED22F2C09860402C654C /* ThumbnailSidebar.swift */,
@@ -151,7 +154,8 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				B57D03049AAD1F03E3A35652 /* Info.plist in Resources */,
+				BE2736A78A779DD7B1D8458C /* Info.plist in Resources */,
+				FD971607ED15A609F906AAA6 /* PDFXReader.xcodeproj in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -270,7 +274,7 @@
 					"$(PROJECT_DIR)/vendor",
 					"$(HOMEBREW_PREFIX)/include",
 				);
-				INFOPLIST_FILE = PDFXReader/Info.plist;
+				INFOPLIST_FILE = Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
@@ -383,7 +387,7 @@
 					"$(PROJECT_DIR)/vendor",
 					"$(HOMEBREW_PREFIX)/include",
 				);
-				INFOPLIST_FILE = PDFXReader/Info.plist;
+				INFOPLIST_FILE = Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
